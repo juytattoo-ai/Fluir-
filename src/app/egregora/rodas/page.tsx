@@ -3,15 +3,34 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Post, getPosts, createPost, toggleLike, addComment } from "@/services/postService";
-import { Heart, MessageCircle, Send, Hash, BookOpen, Search, Brain, Coffee } from "lucide-react";
+import {
+  Heart,
+  MessageCircle,
+  Send,
+  Hash,
+  BookOpen,
+  Brain,
+  Coffee,
+  Landmark,
+  GraduationCap,
+  HeartHandshake,
+  Leaf,
+  CloudSun,
+  Building2,
+} from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const TOPICS = [
-  { id: "tese", name: "Tese e Dissertação", icon: BookOpen },
-  { id: "metodologia", name: "Metodologia e Pesquisa", icon: Search },
-  { id: "saude-mental", name: "Saúde Mental Acadêmica", icon: Brain },
-  { id: "cafezinho", name: "Cafezinho (Diversos)", icon: Coffee },
+  { id: "cidadania-governanca", name: "Cidadania, Governança e Ação", icon: Landmark },
+  { id: "educacao-desigualdade", name: "Educação e Desigualdade Social", icon: GraduationCap },
+  { id: "dialogando-eja", name: "Dialogando sobre a EJA", icon: BookOpen },
+  { id: "acessibilidade-inclusao", name: "Acessibilidade e Inclusão", icon: HeartHandshake },
+  { id: "ecologia-gestao-ambiental", name: "Ecologia e Gestão Ambiental", icon: Leaf },
+  { id: "mudancas-climaticas", name: "Mudanças climáticas", icon: CloudSun },
+  { id: "cidades-sustentaveis", name: "Cidades Sustentáveis e Regenerativas", icon: Building2 },
+  { id: "saude-mental", name: "Saúde Mental na Academia", icon: Brain },
+  { id: "cafezinho", name: '"Cafézinho": assuntos diversos.', icon: Coffee },
 ];
 
 export default function RodasDeConversaPage() {
@@ -161,8 +180,7 @@ export default function RodasDeConversaPage() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
         {/* Menu Lateral de Salas */}
         <div className="lg:col-span-1 space-y-2 lg:sticky lg:top-24">
-          <h3 className="font-serif font-semibold text-lg text-foreground mb-1 px-2">Salas Temáticas</h3>
-          <p className="font-serif font-semibold text-lg text-foreground mb-4 px-2">Exemplos:</p>
+          <h3 className="font-serif font-semibold text-lg text-foreground mb-4 px-2">Salas Temáticas</h3>
           {TOPICS.map((topic) => (
             <button
               key={topic.id}
@@ -173,7 +191,7 @@ export default function RodasDeConversaPage() {
                   : "hover:bg-primary-soft/50 text-foreground/80 hover:text-primary"
               }`}
             >
-              <topic.icon className={`h-5 w-5 ${activeTopic.id === topic.id ? "text-primary-foreground" : "text-muted-foreground"}`} />
+              <topic.icon className={`h-5 w-5 shrink-0 ${activeTopic.id === topic.id ? "text-primary-foreground" : "text-muted-foreground"}`} />
               <span className="font-medium text-sm">{topic.name}</span>
             </button>
           ))}

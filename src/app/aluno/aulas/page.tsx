@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { Video, Calendar, Play, Sparkles, BookOpen, ArrowUpRight, User } from "lucide-react";
+import { Video, Calendar, Play, Sparkles, BookOpen, ArrowUpRight, User, Tag } from "lucide-react";
 import { getPaymentLinks } from "@/services/paymentService";
 import Link from "next/link";
 
@@ -45,6 +45,13 @@ export default function AlunoDashboard() {
     { id: "mod1", date: "Data a definir", title: "Módulo 1" },
     { id: "mod2", date: "Data a definir", title: "Módulo 2" },
     { id: "mod3", date: "Data a definir", title: "Módulo 3" },
+  ];
+
+  const aulasLibras = [
+    { id: "libras1", date: "23/01", title: "Conhecendo o Universo das Pessoas Surdas" },
+    { id: "libras2", date: "30/01", title: "Libras: Modalidade Visual-Espacial" },
+    { id: "libras3", date: "13/02", title: "Primeiros Contatos: Vamos Sinalizar?" },
+    { id: "libras4", date: "20/02", title: "Comunicação, Acessibilidade e Relações" },
   ];
 
   return (
@@ -102,6 +109,75 @@ export default function AlunoDashboard() {
           </h2>
 
           <div className="space-y-8">
+            {/* Curso: Libras para além dos sinais */}
+            <div className="glass-card overflow-hidden">
+              <div className="bg-primary/5 border-b border-primary/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                  <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-3">
+                    Novo Curso • 4 Aulas ao Vivo
+                  </span>
+                  <h3 className="text-2xl font-serif font-bold text-foreground">
+                    Curso Libras para além dos sinais
+                  </h3>
+                  <p className="text-muted-foreground mt-2 max-w-xl">
+                    Com Sandra Mara da Silva Marques Mendes (Dra. em Letras pela UNIOESTE). Encontros interativos on-line pelo Zoom.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4 mt-4 text-sm font-medium text-foreground/80">
+                    <span className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-primary" />
+                      23, 30/01 e 13, 20/02 de 2027 • Sábados, das 9h às 11h
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <Tag className="h-4 w-4 text-primary" />
+                      Investimento: R$ 197,00
+                    </span>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex flex-col gap-3 min-w-[220px]">
+                  <Link
+                    href="/contato"
+                    className="flex items-center justify-center gap-2 w-full py-3 px-6 bg-primary text-primary-foreground font-bold rounded-xl shadow-sm hover:bg-primary/90 transition-all duration-300"
+                  >
+                    Inscrever-se
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    href="/cursos/libras"
+                    className="flex items-center justify-center gap-2 w-full py-3 px-6 border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                  >
+                    <BookOpen className="h-4 w-4" />
+                    Conferir conteúdo
+                  </Link>
+                </div>
+              </div>
+
+              <div className="bg-white/30 p-6 sm:p-8">
+                <h4 className="font-semibold text-foreground mb-4">Cronograma de Encontros:</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {aulasLibras.map((aula) => (
+                    <div
+                      key={aula.id}
+                      className="flex flex-col bg-background/50 border border-border/50 rounded-lg p-3 hover:border-primary/30 transition-colors"
+                    >
+                      <div className="flex gap-3 items-center mb-2">
+                        <div className="bg-primary/10 text-primary font-bold px-2 py-1 rounded text-sm shrink-0">
+                          {aula.date}
+                        </div>
+                        <div className="text-sm font-medium text-foreground truncate">
+                          {aula.title}
+                        </div>
+                      </div>
+                      <div className="mt-auto flex items-center justify-center w-full py-1.5 text-xs font-medium text-muted-foreground bg-secondary/30 rounded border border-dashed border-border">
+                        Em breve
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <div className="glass-card overflow-hidden">
               <div className="bg-primary/5 border-b border-primary/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
@@ -112,13 +188,13 @@ export default function AlunoDashboard() {
                     Linguagem simples na pesquisa
                   </h3>
                   <p className="text-muted-foreground mt-2 max-w-xl">
-                    Curso em 3 módulos ministrado pela professora Claudia.
+                    Curso em 3 módulos ministrado pela Professora Dra. Claudia Cappelli Alo.
                   </p>
 
                   <div className="flex flex-wrap items-center gap-4 mt-4 text-sm font-medium text-foreground/80">
                     <span className="flex items-center gap-2">
                       <User className="h-4 w-4 text-primary" />
-                      Professora Claudia
+                      Professora Dra. Claudia Cappelli Alo
                     </span>
                     <span className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-primary" />

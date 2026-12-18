@@ -48,6 +48,13 @@ const muralEvents: MuralEvent[] = [
     highlight: false,
   },
   {
+    id: "tese-que-flui-jan-2027",
+    dateLabel: "5, 6 e 7 de Janeiro",
+    title: "Seminário gratuito Tese que Flui",
+    expiresAfter: "2027-01-07",
+    highlight: true,
+  },
+  {
     id: "libras-jan-2027",
     dateLabel: "Janeiro",
     title: "Oficina sobre libras",

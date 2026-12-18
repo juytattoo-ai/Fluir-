@@ -15,7 +15,7 @@ export default function SeminarioTeseQueFlui() {
         <div className="glass-card overflow-hidden border-2 border-primary/20 bg-primary-soft/5 p-8 md:p-12 space-y-6">
           <div className="inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-primary ring-1 ring-inset ring-primary/20 bg-primary/5 self-start">
             <Calendar className="h-4 w-4 mr-2" />
-            Previsão para início de 2027
+            5, 6 e 7 de janeiro de 2027
           </div>
           <h1 className="text-4xl font-serif font-bold tracking-tight text-foreground leading-tight">
             Seminário <span className="text-primary">Tese Que Flui</span>
@@ -38,7 +38,7 @@ export default function SeminarioTeseQueFlui() {
                 <Leaf className="h-7 w-7 text-primary" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-foreground">Primeiro encontro</h3>
+                <h3 className="text-xl font-bold text-foreground">Primeiro encontro • 5 de janeiro</h3>
                 <p className="text-primary font-medium italic">Pergunta chave: "O que eu desejo para a minha jornada acadêmica?"</p>
                 <p className="text-muted-foreground leading-relaxed">
                   O percurso científico e os ciclos da natureza / sobre a importância de estarmos atentas e como nos manter conectadas.
@@ -51,7 +51,7 @@ export default function SeminarioTeseQueFlui() {
                 <Users className="h-7 w-7 text-primary" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-foreground">Segundo encontro</h3>
+                <h3 className="text-xl font-bold text-foreground">Segundo encontro • 6 de janeiro</h3>
                 <p className="text-primary font-medium italic">Pergunta chave: "Que carreira ou atividade profissional desejo seguir / qual o melhor caminho para atingir esta meta?"</p>
                 <p className="text-muted-foreground leading-relaxed">
                   Os nossos processos biológicos e ciclos biográficos / sobre a importância de lhes dar espaço, ativando os talentos, as habilidades adquiridas e a nossa energia vital.
@@ -64,7 +64,7 @@ export default function SeminarioTeseQueFlui() {
                 <Star className="h-7 w-7 text-primary" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-bold text-foreground">Terceiro encontro, masterclass</h3>
+                <h3 className="text-xl font-bold text-foreground">Terceiro encontro, masterclass • 7 de janeiro</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   Alinhamento e ferramentas para você seguir com a sua pesquisa pelo caminho da liberdade. Colocando pra fluir e dando a volta por cima das adversidades.
                 </p>

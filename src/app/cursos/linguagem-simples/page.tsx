@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Calendar, BookOpen, User, MonitorPlay, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, Calendar, BookOpen, User, MonitorPlay, ArrowUpRight, GraduationCap } from "lucide-react";
 
 export const metadata = {
   title: "Linguagem simples na pesquisa | FLUIR+",
@@ -10,19 +10,19 @@ const modules = [
     number: "01",
     date: "Data a definir",
     title: "Módulo 1",
-    desc: "Conteúdo em preparação com a professora Claudia.",
+    desc: "Conteúdo em preparação com a Professora Dra. Claudia Cappelli Alo.",
   },
   {
     number: "02",
     date: "Data a definir",
     title: "Módulo 2",
-    desc: "Conteúdo em preparação com a professora Claudia.",
+    desc: "Conteúdo em preparação com a Professora Dra. Claudia Cappelli Alo.",
   },
   {
     number: "03",
     date: "Data a definir",
     title: "Módulo 3",
-    desc: "Conteúdo em preparação com a professora Claudia.",
+    desc: "Conteúdo em preparação com a Professora Dra. Claudia Cappelli Alo.",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function CursoLinguagemSimplesPage() {
             Linguagem simples na pesquisa
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Um curso em 3 módulos ministrado pela <strong>professora Claudia</strong>, voltado para tornar a comunicação científica mais clara, acessível e conectada com a sociedade.
+            Um curso em 3 módulos ministrado pela <strong>Professora Dra. Claudia Cappelli Alo</strong>, voltado para tornar a comunicação científica mais clara, acessível e conectada com a sociedade.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export default function CursoLinguagemSimplesPage() {
             <User className="h-6 w-6 text-primary shrink-0" />
             <div>
               <h3 className="font-semibold text-foreground">Professora</h3>
-              <p className="text-sm text-muted-foreground mt-1">Professora Claudia</p>
+              <p className="text-sm text-muted-foreground mt-1">Professora Dra. Claudia Cappelli Alo</p>
             </div>
           </div>
           <div className="glass-card p-6 flex items-start gap-4">
@@ -81,6 +81,26 @@ export default function CursoLinguagemSimplesPage() {
               <p className="text-sm text-muted-foreground mt-1">Encontros online com a comunidade Fluir+.</p>
             </div>
           </div>
+        </div>
+
+        {/* Sobre a Professora */}
+        <div className="glass-card p-6 sm:p-8 border border-primary/20 bg-primary-soft/10 space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+              <GraduationCap className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <span className="block text-xs font-bold text-primary uppercase tracking-wider">
+                Sobre a Professora
+              </span>
+              <h2 className="text-xl font-serif font-bold text-foreground">
+                Professora Dra. Claudia Cappelli Alo
+              </h2>
+            </div>
+          </div>
+          <p className="text-sm sm:text-base text-foreground/80 leading-relaxed">
+            Doutora em Ciências - Informática pela PUC-Rio (2009). Mestre em Sistemas de Informação pela Universidade Federal do Rio de Janeiro (2000). Fundadora do Instituto Nacional de Ciência e Tecnologia em Democracia Digital (INCT-DD). Gestora de Conhecimento da Rede Brasileira de Linguagem Simples e do Linguagem Simples Lab.
+          </p>
         </div>
 
         {/* Modules */}

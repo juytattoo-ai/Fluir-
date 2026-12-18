@@ -9,7 +9,7 @@ export default function SeminarioPage() {
           <div className="mb-6 flex justify-center">
             <span className="rounded-full bg-white/60 px-4 py-1.5 text-sm font-medium text-slate-800 ring-1 ring-inset ring-white/50 flex items-center gap-2 backdrop-blur-sm shadow-sm">
               <Video className="h-4 w-4 text-[#2EBFA5]" />
-              Seminário Online Interativo
+              Seminário Online Interativo • 5, 6 e 7 de janeiro de 2027
             </span>
           </div>
           <h1 className="text-4xl font-serif font-bold tracking-tight text-slate-900 sm:text-6xl mb-6">

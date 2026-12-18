@@ -5,12 +5,24 @@ import { ArrowUpRight } from "lucide-react";
 
 const courses = [
   {
+    id: "libras",
+    title: "Curso Libras para além dos sinais",
+    description:
+      "Você conhece Libras? Muito além dos sinais, existe uma língua, uma cultura e um universo de experiências a descobrir! Venha conhecer a Língua Brasileira de Sinais, aproximar-se da cultura surda e descobrir novas possibilidades de comunicação.",
+    workload: "4 Aulas ao Vivo • R$ 197,00",
+    teacher: "Dra. Sandra Mara Mendes",
+    modules: undefined,
+    contentLabel: "Conferir conteúdo",
+    enrollLabel: "Inscrever-se",
+    enrollHref: "/contato",
+  },
+  {
     id: "linguagem-simples",
     title: "Linguagem simples na pesquisa",
     description:
-      "Curso em 3 módulos ministrado pela professora Claudia, voltado para tornar a comunicação da sua pesquisa mais clara, acessível e conectada com a sociedade.",
+      "Curso em 3 módulos ministrado pela Professora Dra. Claudia Cappelli Alo, voltado para tornar a comunicação da sua pesquisa mais clara, acessível e conectada com a sociedade.",
     workload: "3 Módulos • Datas a definir",
-    teacher: "Professora Claudia",
+    teacher: "Professora Dra. Claudia Cappelli Alo",
     modules: [
       { title: "Módulo 1", date: "Data a definir" },
       { title: "Módulo 2", date: "Data a definir" },
@@ -37,7 +49,7 @@ const courses = [
     title: "Seminário TESE QUE FLUI, online, ao vivo e gratuito.",
     description:
       "Acontece uma vez por semestre, apresentando em sintese os conteúdos da Mentoria Acadêmica Fluir+ e entregando as ferramentas para seguir na pesquisa com qualidade de vida. Imagine-se redescobrindo sua paixão pela pesquisa, equipada com a coragem, competência e força para avançar! Você se tornando a verdadeira força motriz por trás do sucesso de sua pesquisa. Vamos juntas fazer sua tese fluir. Estamos muito animadas em ver você avançando com qualidade de vida.",
-    workload: "Online ao vivo, interativo",
+    workload: "5, 6 e 7 de janeiro de 2027 • Online ao vivo e gratuito",
     teacher: undefined,
     modules: undefined,
     contentLabel: "Saiba mais",
