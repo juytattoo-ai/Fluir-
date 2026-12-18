@@ -8,12 +8,12 @@ import { getPaymentLinks } from "@/services/paymentService";
 const WHATSAPP_NUMBER = "5511999999999";
 
 const aulasAvulsas = [
-  { id: 1 as const, key: "aula1" as const, date: "15/09", title: "MOTIVAÇÃO / CARREIRA" },
-  { id: 2 as const, key: "aula2" as const, date: "22/09", title: "GERENCIAR ESTRUTURAS PATRIARCAIS" },
-  { id: 3 as const, key: "aula3" as const, date: "29/09", title: "INSTRUMENTOS DE PESQUISA" },
-  { id: 4 as const, key: "aula4" as const, date: "06/10", title: "PREPARAÇÃO E QUESTÕES BÁSICAS" },
-  { id: 5 as const, key: "aula5" as const, date: "20/10", title: "PESQUISA QUALI / QUANTI" },
-  { id: 6 as const, key: "aula6" as const, date: "27/10", title: "PROJETO A LONGO PRAZO" },
+  { id: 1 as const, key: "aula1" as const, date: "16/02", title: "MOTIVAÇÃO / CARREIRA" },
+  { id: 2 as const, key: "aula2" as const, date: "23/02", title: "GERENCIAR ESTRUTURAS PATRIARCAIS" },
+  { id: 3 as const, key: "aula3" as const, date: "02/03", title: "INSTRUMENTOS DE PESQUISA" },
+  { id: 4 as const, key: "aula4" as const, date: "09/03", title: "PREPARAÇÃO E QUESTÕES BÁSICAS" },
+  { id: 5 as const, key: "aula5" as const, date: "16/03", title: "PESQUISA QUALI / QUANTI" },
+  { id: 6 as const, key: "aula6" as const, date: "23/03", title: "PROJETO A LONGO PRAZO" },
 ];
 
 export default function InscricaoPage() {

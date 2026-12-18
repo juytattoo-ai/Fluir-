@@ -37,8 +37,8 @@ const courses = [
     title: "Preparatório para Mestrado (Para Mulheres)",
     description:
       "Um programa completo para você entender cada etapa do processo e conquistar sua vaga na pós-graduação.",
-    workload: "6 Aulas ao Vivo",
-    teacher: "Evelyn Hartoch e Eveline Araujo",
+    workload: "6 Aulas ao Vivo • Fev/Mar 2027",
+    teacher: "Profa. Dra. Lenne Santos",
     modules: undefined,
     contentLabel: "Conferir conteúdo",
     enrollLabel: "Inscrever-se",

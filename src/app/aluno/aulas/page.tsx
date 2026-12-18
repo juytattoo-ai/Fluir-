@@ -33,12 +33,12 @@ export default function AlunoDashboard() {
   }, []);
 
   const aulasMestrado = [
-    { id: "aula1", date: "15/09", title: "Motivação e Carreira" },
-    { id: "aula2", date: "22/09", title: "Estruturas Patriarcais" },
-    { id: "aula3", date: "29/09", title: "Instrumentos de Pesquisa" },
-    { id: "aula4", date: "06/10", title: "Questões Básicas e Línguas" },
-    { id: "aula5", date: "20/10", title: "Pesquisa Quali/Quanti" },
-    { id: "aula6", date: "27/10", title: "Projeto a Longo Prazo" },
+    { id: "aula1", date: "16/02", title: "Motivação e Carreira" },
+    { id: "aula2", date: "23/02", title: "Estruturas Patriarcais" },
+    { id: "aula3", date: "02/03", title: "Instrumentos de Pesquisa" },
+    { id: "aula4", date: "09/03", title: "Questões Básicas e Línguas" },
+    { id: "aula5", date: "16/03", title: "Pesquisa Quali/Quanti" },
+    { id: "aula6", date: "23/03", title: "Projeto a Longo Prazo" },
   ];
 
   const modulosLinguagemSimples = [
@@ -257,12 +257,14 @@ export default function AlunoDashboard() {
                     Preparatório para Mestrado
                   </h3>
                   <p className="text-muted-foreground mt-2 max-w-xl">
-                    Ciclo completo de 6 aulas online com Evelyn Hartoch e Eveline Araujo.
+                    Ciclo completo de 6 aulas online com a professora Lenne Santos (Jornalista, Dra. em Ciência da Informação).
                   </p>
 
-                  <div className="flex items-center gap-2 mt-4 text-sm font-medium text-foreground/80">
-                    <Calendar className="h-4 w-4 text-primary" />
-                    <span>Terças-feiras, das 19h30 às 21h</span>
+                  <div className="flex flex-wrap items-center gap-4 mt-4 text-sm font-medium text-foreground/80">
+                    <span className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-primary" />
+                      16, 23/02 e 02, 09, 16, 23/03 de 2027 • Terças-feiras, das 19h30 às 21h
+                    </span>
                   </div>
                 </div>
 

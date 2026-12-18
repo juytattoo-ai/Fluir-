@@ -56,6 +56,7 @@ const navigation: NavigationItem[] = [
     href: "/defesas-publicacoes",
     dropdown: [
       { name: "Defesas", href: "/defesas-publicacoes#defesas" },
+      { name: "Defesas bem sucedidas", href: "/defesas-publicacoes#defesas-bem-sucedidas" },
       { name: "Publicações", href: "/defesas-publicacoes#publicacoes" },
       { name: "Lattes", href: "/defesas-publicacoes#lattes" }
     ]

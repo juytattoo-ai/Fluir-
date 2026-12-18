@@ -47,12 +47,12 @@ export default function PagamentosPage() {
 
   const mestradoFields = [
     { key: "completo" as const, label: "Curso Completo (Mestrado)", tip: "Link para vender o pacote com todas as aulas juntas." },
-    { key: "aula1" as const, label: "Aula 01 (15/09)", tip: "Motivação / Carreira" },
-    { key: "aula2" as const, label: "Aula 02 (22/09)", tip: "Como Gerenciar Estruturas Patriarcais" },
-    { key: "aula3" as const, label: "Aula 03 (29/09)", tip: "Instrumentos de Pesquisa" },
-    { key: "aula4" as const, label: "Aula 04 (06/10)", tip: "Instrumentos e Questões Básicas" },
-    { key: "aula5" as const, label: "Aula 05 (20/10)", tip: "Pesquisa Quali / Quanti" },
-    { key: "aula6" as const, label: "Aula 06 (27/10)", tip: "Projeto a Longo Prazo" },
+    { key: "aula1" as const, label: "Aula 01 (16/02)", tip: "Motivação / Carreira" },
+    { key: "aula2" as const, label: "Aula 02 (23/02)", tip: "Como Gerenciar Estruturas Patriarcais" },
+    { key: "aula3" as const, label: "Aula 03 (02/03)", tip: "Instrumentos de Pesquisa" },
+    { key: "aula4" as const, label: "Aula 04 (09/03)", tip: "Instrumentos e Questões Básicas" },
+    { key: "aula5" as const, label: "Aula 05 (16/03)", tip: "Pesquisa Quali / Quanti" },
+    { key: "aula6" as const, label: "Aula 06 (23/03)", tip: "Projeto a Longo Prazo" },
   ];
 
   return (
