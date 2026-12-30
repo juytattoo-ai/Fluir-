@@ -1,21 +1,23 @@
 import Image from "next/image";
-import { GraduationCap, BookOpen, Link as LinkIcon, PlayCircle, ExternalLink } from "lucide-react";
+import { GraduationCap, BookOpen, Link as LinkIcon, PlayCircle, ExternalLink, User } from "lucide-react";
 
 export const metadata = {
   title: "Defesas e Publicações | FLUIR+",
 };
 
-type FeaturedEntrevista = {
+// Estrutura padrão para todas as entrevistas em "Defesas bem sucedidas".
+// Para adicionar novas entrevistas no futuro, basta incluir um novo item neste array.
+type Entrevista = {
   id: string;
   researcher: string;
-  image: string;
-  lattesUrl: string;
-  thesisTitle: string;
-  bio: string[];
+  image?: string;
+  lattesUrl?: string;
+  thesisTitle?: string;
+  bio?: string[];
   videoUrl: string;
 };
 
-const featuredEntrevistas: FeaturedEntrevista[] = [
+const entrevistas: Entrevista[] = [
   {
     id: "F3NKI4XyLq0",
     researcher: "Maria Alice Pereira da Silva",
@@ -31,15 +33,134 @@ const featuredEntrevistas: FeaturedEntrevista[] = [
     ],
     videoUrl: "https://www.youtube.com/watch?v=F3NKI4XyLq0",
   },
-];
-
-const entrevistaVideos = [
   {
     id: "PgZajpAJsZ4",
-    title: "Entrevista — Defesa bem sucedida",
-    url: "https://youtu.be/PgZajpAJsZ4",
+    researcher: "Pesquisadora — Defesa bem sucedida",
+    videoUrl: "https://youtu.be/PgZajpAJsZ4",
   },
 ];
+
+function EntrevistaCard({ entrevista }: { entrevista: Entrevista }) {
+  return (
+    <article className="glass-card overflow-hidden border border-primary/15 p-6 sm:p-8 lg:p-10 space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-4 space-y-4">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-primary/15 shadow-md bg-primary-soft/20">
+            {entrevista.image ? (
+              <Image
+                src={entrevista.image}
+                alt={entrevista.researcher}
+                width={795}
+                height={1200}
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-primary/45">
+                <User className="h-16 w-16" />
+                <span className="text-sm font-medium text-muted-foreground">
+                  Foto da pesquisadora em breve
+                </span>
+              </div>
+            )}
+          </div>
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+            {entrevista.lattesUrl ? (
+              <a
+                href={entrevista.lattesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary/10 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                <LinkIcon className="h-4 w-4" />
+                Currículo Lattes
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            ) : (
+              <span className="inline-flex items-center justify-center gap-2 rounded-full border border-dashed border-primary/25 bg-primary-soft/10 px-5 py-2.5 text-sm font-medium text-muted-foreground">
+                <LinkIcon className="h-4 w-4 text-primary/50" />
+                Currículo Lattes em breve
+              </span>
+            )}
+            <a
+              href={entrevista.videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-background/60 px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+            >
+              <PlayCircle className="h-4 w-4 text-primary" />
+              Assistir no YouTube
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div className="lg:col-span-8 space-y-6">
+          <div className="space-y-2">
+            <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+              Apresentando a pesquisadora
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-foreground">
+              {entrevista.researcher}
+            </h3>
+          </div>
+
+          <div className="rounded-2xl border border-primary/15 bg-primary-soft/15 p-5 space-y-1.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              Título da tese
+            </p>
+            {entrevista.thesisTitle ? (
+              <p className="text-base sm:text-lg font-serif font-semibold text-foreground leading-snug">
+                {entrevista.thesisTitle}
+              </p>
+            ) : (
+              <p className="text-base italic text-muted-foreground">
+                Informações da tese em breve.
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-4 text-sm sm:text-base leading-relaxed text-foreground/85">
+            {entrevista.bio && entrevista.bio.length > 0 ? (
+              entrevista.bio.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))
+            ) : (
+              <p className="text-muted-foreground">
+                Apresentação da pesquisadora em breve. Assista à entrevista completa abaixo.
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-border/40 pt-8 space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <h4 className="text-lg font-serif font-semibold text-foreground">
+            Entrevista — {entrevista.researcher}
+          </h4>
+          <a
+            href={entrevista.videoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors shrink-0"
+          >
+            YouTube
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
+        <div className="relative aspect-video w-full max-w-4xl mx-auto overflow-hidden rounded-2xl bg-black shadow-md">
+          <iframe
+            src={`https://www.youtube.com/embed/${entrevista.id}`}
+            title={`Entrevista — ${entrevista.researcher}`}
+            className="absolute inset-0 h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </article>
+  );
+}
 
 const sections = [
   {
@@ -107,130 +228,9 @@ export default function DefesasPublicacoesPage() {
 
             {item.id === "defesas-bem-sucedidas" ? (
               <div className="space-y-12">
-                {featuredEntrevistas.map((entrevista) => (
-                  <article
-                    key={entrevista.id}
-                    className="glass-card overflow-hidden border border-primary/15 p-6 sm:p-8 lg:p-10 space-y-8"
-                  >
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                      <div className="lg:col-span-4 space-y-4">
-                        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-primary/15 shadow-md bg-primary-soft/20">
-                          <Image
-                            src={entrevista.image}
-                            alt={entrevista.researcher}
-                            width={795}
-                            height={1200}
-                            className="h-full w-full object-cover object-top"
-                          />
-                        </div>
-                        <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
-                          <a
-                            href={entrevista.lattesUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary/10 px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                          >
-                            <LinkIcon className="h-4 w-4" />
-                            Currículo Lattes
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                          <a
-                            href={entrevista.videoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-background/60 px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
-                          >
-                            <PlayCircle className="h-4 w-4 text-primary" />
-                            Assistir no YouTube
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="lg:col-span-8 space-y-6">
-                        <div className="space-y-2">
-                          <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-                            Apresentando a pesquisadora
-                          </span>
-                          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-foreground">
-                            {entrevista.researcher}
-                          </h3>
-                        </div>
-
-                        <div className="rounded-2xl border border-primary/15 bg-primary-soft/15 p-5 space-y-1.5">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                            Título da tese
-                          </p>
-                          <p className="text-base sm:text-lg font-serif font-semibold text-foreground leading-snug">
-                            {entrevista.thesisTitle}
-                          </p>
-                        </div>
-
-                        <div className="space-y-4 text-sm sm:text-base leading-relaxed text-foreground/85">
-                          {entrevista.bio.map((paragraph, idx) => (
-                            <p key={idx}>{paragraph}</p>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="border-t border-border/40 pt-8 space-y-4">
-                      <div className="flex items-center justify-between gap-4">
-                        <h4 className="text-lg font-serif font-semibold text-foreground">
-                          Entrevista — {entrevista.researcher}
-                        </h4>
-                        <a
-                          href={entrevista.videoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors shrink-0"
-                        >
-                          YouTube
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      </div>
-                      <div className="relative aspect-video w-full max-w-4xl mx-auto overflow-hidden rounded-2xl bg-black shadow-md">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${entrevista.id}`}
-                          title={`Entrevista — ${entrevista.researcher}`}
-                          className="absolute inset-0 h-full w-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                        />
-                      </div>
-                    </div>
-                  </article>
+                {entrevistas.map((entrevista) => (
+                  <EntrevistaCard key={entrevista.id} entrevista={entrevista} />
                 ))}
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {entrevistaVideos.map((video) => (
-                    <div key={video.id} className="glass-card overflow-hidden flex flex-col border border-primary/15">
-                      <div className="relative aspect-video w-full bg-black">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${video.id}`}
-                          title={video.title}
-                          className="absolute inset-0 h-full w-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                        />
-                      </div>
-                      <div className="p-6 flex items-center justify-between gap-4">
-                        <h3 className="text-lg font-serif font-semibold text-foreground">
-                          {video.title}
-                        </h3>
-                        <a
-                          href={video.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors shrink-0"
-                        >
-                          YouTube
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             ) : (
               <div className="glass-card p-16 flex flex-col items-center justify-center min-h-[400px] text-center border-dashed border-2 border-primary/20 bg-primary-soft/10">
