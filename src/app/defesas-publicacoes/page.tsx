@@ -88,7 +88,7 @@ function EntrevistaCard({ entrevista }: { entrevista: Entrevista }) {
               className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-background/60 px-5 py-2.5 text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
             >
               <PlayCircle className="h-4 w-4 text-primary" />
-              Assistir no YouTube
+              Assistir entrevista
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
